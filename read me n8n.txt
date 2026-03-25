@@ -1,0 +1,44 @@
+README: Traducteur Intelligent n8n
+Jadmour Ahmed
+
+Objectif:
+
+Outil API qui transforme automatiquement un texte reçu (traduction/reformulation) via Webhook.
+
+Logique workflow : Webhook → IA → Réponse JSON
+​
+API Endpoints:
+
+Production : https://ahmedjd.app.n8n.cloud/webhook/9e297aec-8463-4656-8d12-f0d47c200b72 [file:52]
+Test mode : "Execute Workflow" puis même URL (1 appel)
+
+Utilisation:
+
+POST /webhook/9e297aec...
+Content-Type: application/json
+
+{
+  "texte": "Je suis fatigué après les cours"
+}
+
+Réponse :
+
+{
+  "result": {
+    "output": [{
+      "type": "text",
+      "content": "I'm energized after classes and ready to crush my studies!"
+    }]
+  }
+}
+
+Architecture technique
+
+1. Webhook Trigger (POST)
+2. Message Node (IA OpenAI GPT-4o-mini) 
+   Prompt : "Reformule en anglais motivant : {{ $json.texte }}"
+3. Respond to Webhook (JSON propre)
+
+Explication logique:
+
+L'utilisateur envoie un texte → n8n attrape via Webhook → IA reformule intelligemment → Réponse immédiate. Scalable pour sites web, apps, bots Discord/Slack.

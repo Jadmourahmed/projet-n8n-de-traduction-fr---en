@@ -1,0 +1,149 @@
+{
+  "name": "My workflow",
+  "nodes": [
+    {
+      "parameters": {
+        "promptType": "define",
+        "text": "=Translate the following French text to Motivating English. Only return the English translation, nothing else:\n\n{{ $json.phrase }}",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        160,
+        -112
+      ],
+      "id": "9e5b220f-c039-4bf0-9f65-92129df29ea4",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "model": {
+          "__rl": true,
+          "mode": "list",
+          "value": "gpt-5-mini"
+        },
+        "builtInTools": {},
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatOpenAi",
+      "typeVersion": 1.3,
+      "position": [
+        160,
+        80
+      ],
+      "id": "30ffa525-38c6-4151-a829-fb56898bfb45",
+      "name": "OpenAI Chat Model",
+      "credentials": {
+        "openAiApi": {
+          "id": "rk0XjbARzjxFgwap",
+          "name": "n8n free OpenAI API credits"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "f8e895e9-9399-4032-9426-5fab308d7fa5",
+              "name": "phrase_originale",
+              "value": "={{ $(\"traduction\").item.json.phrase }}",
+              "type": "string"
+            },
+            {
+              "id": "d79bea3d-fb4d-4a71-ba26-11dbabc37840",
+              "name": "traduction_anglaise",
+              "value": "={{ $json.output }}",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [
+        496,
+        -112
+      ],
+      "id": "641c24e4-21c4-44a1-bdef-f888683a5846",
+      "name": "Edit Fields"
+    },
+    {
+      "parameters": {
+        "formTitle": "traduction fr -> en",
+        "formDescription": "Entrez une phrase en français pour la traduire en anglais",
+        "formFields": {
+          "values": [
+            {
+              "fieldLabel": "la phrase en question",
+              "fieldType": "textarea",
+              "fieldName": "phrase",
+              "requiredField": true
+            }
+          ]
+        },
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "type": "n8n-nodes-base.formTrigger",
+      "typeVersion": 2.5,
+      "position": [
+        -48,
+        -112
+      ],
+      "id": "b5d75efd-22bc-40b2-9075-932c6733811c",
+      "name": "traduction",
+      "webhookId": "e4b74124-b13d-4b4d-9096-f87493f8fd91"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "OpenAI Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "AI Agent": {
+      "main": [
+        [
+          {
+            "node": "Edit Fields",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "traduction": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "e5cc6dfe-4f15-4a1a-8e91-359a413bb4fd",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "29e966d8142ab8ed7dcb61ad5203851127e3165c09884bfe1e0084374fa5c90c"
+  },
+  "id": "Jzr7I48EMsEBD0Ep",
+  "tags": []
+}
